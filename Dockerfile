@@ -2,7 +2,7 @@
 
 FROM mcr.microsoft.com/dotnet/aspnet:6.0 AS base
 WORKDIR /ProductionCoreApp
-EXPOSE 8084
+EXPOSE 8080
 
 FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
 ARG BUILD_CONFIGURATION=Release
@@ -20,4 +20,5 @@ RUN dotnet publish "./ProductionCoreApp.csproj" -c $BUILD_CONFIGURATION -o /Prod
 FROM base AS final
 WORKDIR /ProductionCoreApp
 COPY --from=publish /ProductionCoreApp/publish .
+ENV ASPNETCORE_URLS=http://+:8080
 ENTRYPOINT ["dotnet", "/ProductionCoreApp/ProductionCoreApp.dll"]
